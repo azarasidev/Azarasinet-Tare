@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>福島のいろいろタレシピ集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fdf8ee;
+        --band-from: #fbe9d7;
+        --band-to: #fdeee6;
+        --card: #ffffff;
+        --ink: #3d2b1f;
+        --ink-soft: #5d4634;
+        --accent: #bc5327;
+        --accent-deep: #a03e1a;
+        --chip-bg: #fdf0e7;
+        --table-head: #f9e8d8;
+        --line: #f3ddc8;
+        --shadow: 0 2px 14px rgba(160, 90, 40, 0.07);
+        --navy: #191e63;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221812;
+          --band-from: #3a2417;
+          --band-to: #40251c;
+          --card: #2e2019;
+          --ink: #f5e7d7;
+          --ink-soft: #d9c3ab;
+          --accent: #eda06f;
+          --accent-deep: #f2b183;
+          --chip-bg: #3d2a1e;
+          --table-head: #3d2a1e;
+          --line: #4a3423;
+          --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+          --navy: #a6abec;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans",
+          "Noto Sans JP", sans-serif;
+        line-height: 1.75;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(14px, 3.5vw, 34px);
+      }
+
+      /* ---------- タイトル帯 ---------- */
+      .band {
+        background: linear-gradient(100deg, var(--band-from), var(--band-to));
+        border-radius: 22px;
+        padding: clamp(26px, 5vw, 52px) clamp(22px, 5vw, 56px);
+        margin-bottom: clamp(18px, 3.5vw, 34px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+      }
+      .wordmark {
+        font-family: "Fredoka", "M PLUS Rounded 1c", sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+        letter-spacing: 0.06em;
+        line-height: 1;
+        color: var(--navy);
+      }
+      @media (max-width: 560px) {
+        .band { align-items: center; text-align: center; }
+      }
+      .band h1 {
+        margin: 0;
+        font-size: clamp(1.65rem, 5.2vw, 2.9rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1.35;
+      }
+      .band p {
+        margin: 0.7em 0 0;
+        color: var(--ink-soft);
+        font-size: clamp(0.92rem, 2.6vw, 1.05rem);
+        font-weight: 500;
+      }
+
+      /* ---------- レシピカード ---------- */
+      .recipes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(16px, 3vw, 32px);
+        margin-bottom: clamp(18px, 3.5vw, 34px);
+      }
+      @media (max-width: 720px) {
+        .recipes { grid-template-columns: 1fr; }
+      }
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: clamp(20px, 3.5vw, 34px);
+        display: flex;
+        flex-direction: column;
+      }
+      .card h2 {
+        margin: 0 0 14px;
+        color: var(--accent);
+        font-size: clamp(1.15rem, 3.4vw, 1.45rem);
+        font-weight: 800;
+        line-height: 1.5;
+      }
+      .card dl { margin: 0; }
+      .card .row {
+        display: flex;
+        gap: 0.4em;
+        margin: 0 0 0.55em;
+        font-size: clamp(0.95rem, 2.7vw, 1.02rem);
+      }
+      .card .row dt {
+        flex: 0 0 auto;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .card .row dd { margin: 0; }
+      .pairing {
+        margin-top: auto;
+        background: var(--chip-bg);
+        border-radius: 12px;
+        padding: 12px 16px;
+      }
+      .card .row + .pairing { margin-top: 14px; }
+      .pairing .pairing-head {
+        color: var(--accent-deep);
+        font-weight: 800;
+        font-size: clamp(0.98rem, 2.8vw, 1.06rem);
+      }
+      .pairing .pairing-note {
+        margin: 2px 0 0;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- アレルギー ---------- */
+      .allergy {
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: clamp(20px, 3.5vw, 34px);
+      }
+      .allergy-head {
+        margin-bottom: 16px;
+      }
+      .allergy-head .note {
+        margin: 6px 0 0;
+        color: var(--ink-soft);
+        font-size: clamp(0.88rem, 2.6vw, 0.96rem);
+      }
+      .allergy h2 {
+        margin: 0;
+        font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+        font-weight: 800;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: clamp(0.93rem, 2.7vw, 1rem);
+      }
+      thead th {
+        background: var(--table-head);
+        color: var(--accent-deep);
+        text-align: left;
+        font-weight: 800;
+        padding: 10px 14px;
+      }
+      tbody th, tbody td {
+        padding: 13px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+      tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+      tbody th { font-weight: 700; white-space: nowrap; }
+      @media (max-width: 640px) {
+        thead { display: none; }
+        tbody th, tbody td { display: block; padding: 4px 14px; border-bottom: none; }
+        tbody th { padding-top: 14px; }
+        tbody td { padding-bottom: 14px; color: var(--ink-soft); }
+        tbody tr { border-bottom: 1px solid var(--line); }
+        tbody tr:last-child { border-bottom: none; }
+      }
+
+      /* ---------- フッター ---------- */
+      footer {
+        text-align: center;
+        padding: clamp(20px, 4vw, 32px) 10px 6px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      footer .credit { font-weight: 700; color: var(--ink); }
+      footer p { margin: 0.2em 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="band">
+        <div class="brand">
+          <span class="wordmark">azarasinet</span>
+        </div>
+        <div>
+          <h1>福島のいろいろタレシピ集</h1>
+          <p>福島の名産品で作る、手づくりタレ2品のレシピを公開しています。どちらも材料を混ぜるだけで完成。おうちの食卓で、福島の味をどうぞ。</p>
+        </div>
+      </header>
+
+      <main>
+        <div class="recipes">
+          <!-- レシピ1 -->
+          <article class="card">
+            <h2>レシピ1「いかにんじんの旨みだれ」</h2>
+            <dl>
+              <div class="row">
+                <dt>材料：</dt>
+                <dd>刻みいかにんじん 大さじ2／いかにんじん出汁 大さじ2／七味 1振り</dd>
+              </div>
+              <div class="row">
+                <dt>作り方：</dt>
+                <dd>材料をすべて混ぜ合わせる</dd>
+              </div>
+              <div class="row">
+                <dt>ねらい：</dt>
+                <dd>いかの旨みとにんじんの食感を楽しめる、福島らしいタレ</dd>
+              </div>
+            </dl>
+            <div class="pairing">
+              <span class="pairing-head">合わせる食材：野菜の餃子（円盤餃子）</span>
+            </div>
+          </article>
+
+          <!-- レシピ2 -->
+          <article class="card">
+            <h2>レシピ2「福島のフルーツの甘味ソース」</h2>
+            <dl>
+              <div class="row">
+                <dt>材料：</dt>
+                <dd>桃ジュース 大さじ2／ウスターソース 小さじ2／りんご（すりおろし）大さじ2／ケチャップ 小さじ2／コンソメ 小さじ1/2／塩コショウ 適量／ナツメグ 適量／ローリエ 1枚／バター 3g／にんにく 小さじ1/2</dd>
+              </div>
+              <div class="row">
+                <dt>作り方：</dt>
+                <dd>りんごをすりおろし、材料をすべて混ぜ合わせる</dd>
+              </div>
+            </dl>
+            <div class="pairing">
+              <span class="pairing-head">合わせる食材：食パン</span>
+              <p class="pairing-note">フルーツの甘みが、ふんわりした食パンによく合います</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 原材料・アレルギー確認 -->
+        <section class="allergy" aria-labelledby="allergy-title">
+          <div class="allergy-head">
+            <h2 id="allergy-title">原材料・アレルギー情報</h2>
+            <p class="note">各レシピに含まれる原材料・アレルゲンの一覧です。作る前にご確認ください。</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">品目名</th>
+                <th scope="col">含まれる原材料・アレルゲン</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">いかにんじんの旨みだれ</th>
+                <td>大豆・小麦・七味・ごま・いか・にんじん・砂糖</td>
+              </tr>
+              <tr>
+                <th scope="row">福島のフルーツの甘味ソース</th>
+                <td>りんご・もも・大豆・小麦・鶏肉・乳成分</td>
+              </tr>
+              <tr>
+                <th scope="row">餃子／パン</th>
+                <td>餃子：ごま・小麦・大豆　／　パン：小麦</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <footer>
+        <p class="credit">© mikeneko ＆ azasan</p>
+        <p>このサイトのレシピ・文章・イラストの著作権は mikeneko と azasan にあります。</p>
+      </footer>
+    </div>
+  </body>
+</html>
